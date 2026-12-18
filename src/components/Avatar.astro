@@ -2,11 +2,9 @@
 import { Image } from "astro:assets";
 import { profile } from "../data/profile";
 
-const initials = profile.name
-  .split(/\s+/)
-  .map((part) => part[0])
-  .slice(0, 2)
-  .join("")
+// Iniciais do primeiro e do último nome (ex.: "Bruno Feliciano de Omena" → "BO").
+const parts = profile.name.trim().split(/\s+/);
+const initials = (parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0][0])
   .toUpperCase();
 ---
 
