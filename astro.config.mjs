@@ -6,7 +6,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   // GitHub Pages: https://<usuario>.github.io/<repositorio>
   site: "https://brunofomena.github.io",
-  base: "/portifolio",
+  base: "/portfolio",
   vite: {
     plugins: [tailwindcss()],
   },

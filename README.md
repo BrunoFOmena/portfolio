@@ -1,4 +1,4 @@
-# portifolio
+# portfolio
 
 Página de links pessoal, no estilo "link na bio", com acesso ao WhatsApp e a uma página "Quem sou eu". É um site estático publicado no GitHub Pages.
 
@@ -35,9 +35,9 @@ Página de links pessoal, no estilo "link na bio", com acesso ao WhatsApp e a um
 
 | Tecnologia | Para quê |
 |---|---|
-| **GitHub** | Repositório `portifolio`, que precisa ser público para o Pages gratuito |
+| **GitHub** | Repositório `portfolio`, que precisa ser público para o Pages gratuito |
 | **GitHub Actions** | Faz o build e publica automaticamente a cada push na `main` |
-| **GitHub Pages** | Serve o site em `seuusuario.github.io/portifolio` |
+| **GitHub Pages** | Serve o site em `seuusuario.github.io/portfolio` |
 
 ## Como rodar
 
@@ -45,7 +45,7 @@ Requer Node.js 22.12 ou mais novo e pnpm.
 
 ```bash
 pnpm install     # instala as dependências
-pnpm dev         # servidor local em http://localhost:4321/portifolio
+pnpm dev         # servidor local em http://localhost:4321/portfolio
 pnpm build       # verifica os tipos e gera o site em dist/
 pnpm preview     # serve o dist/ localmente
 pnpm lint        # lint e formatação (Biome)
