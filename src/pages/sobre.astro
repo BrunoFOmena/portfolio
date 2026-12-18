@@ -1,39 +1,299 @@
 ---
-import { ArrowLeft } from "@lucide/astro";
+import {
+  ArrowRight,
+  Briefcase,
+  Building,
+  Check,
+  Factory,
+  GraduationCap,
+  Landmark,
+  Scale,
+  ShoppingBag,
+  Sparkles,
+  Sprout,
+  Stethoscope,
+  Truck,
+  UtensilsCrossed,
+} from "@lucide/astro";
+import fotoHero from "../assets/foto-hero.jpg";
+import fotoSobre from "../assets/foto-sobre.jpg";
 import Avatar from "../components/Avatar.astro";
-import LinkButton from "../components/LinkButton.astro";
-import { profile } from "../data/profile";
+import Button from "../components/Button.astro";
+import PhotoFrame from "../components/PhotoFrame.astro";
+import { profile, whatsappLink } from "../data/profile";
+import { highlights, sectors, services, steps } from "../data/sobre";
 import Base from "../layouts/Base.astro";
 import { withBase } from "../lib/url";
+
+const nav = [
+  { href: "#servicos", label: "Serviços" },
+  { href: "#setores", label: "Setores" },
+  { href: "#sobre", label: "Sobre" },
+  { href: "#como-trabalho", label: "Como trabalho" },
+];
+
+const sectorIcons = {
+  Stethoscope,
+  ShoppingBag,
+  GraduationCap,
+  UtensilsCrossed,
+  Building,
+  Briefcase,
+  Factory,
+  Sprout,
+  Landmark,
+  Truck,
+  Sparkles,
+  Scale,
+};
+
+const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto.");
 ---
 
-<Base title={`Quem sou eu | ${profile.name}`}>
-  <a
-    href={withBase("/")}
-    class="-ml-2 inline-flex w-fit items-center gap-1 rounded-lg px-2 py-1 text-sm text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
-  >
-    <ArrowLeft class="size-4" aria-hidden="true" />
-    Voltar
-  </a>
+<Base
+  title={`${profile.name} | Desenvolvimento de sites, sistemas e automações`}
+  description="Sites, sistemas web, automações e integrações sob medida para empresas de qualquer setor. Fale direto com o desenvolvedor e peça seu orçamento."
+>
+  <!-- Faixa de destaque -->
+  <div class="border-b border-edge bg-band px-4 py-2 text-center text-xs text-body sm:text-sm">
+    <span class="text-green">✦</span> Orçamento{" "}
+    <span class="text-green">sem compromisso</span> para o seu projeto.{" "}
+    <a
+      href={orcamento}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-muted underline underline-offset-2 hover:text-green"
+    >
+      Chamar no WhatsApp →
+    </a>
+  </div>
 
-  <header class="mt-6 flex flex-col items-center text-center">
-    <Avatar />
-    <h1 class="mt-4 text-2xl font-bold tracking-tight">Quem sou eu</h1>
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-20 border-b border-edge bg-bg/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
+      <a href={withBase("/")} class="flex items-center gap-2.5 text-ink" aria-label="Início">
+        <Avatar size={34} />
+        <span class="text-[1.05rem] font-medium tracking-tight">
+          Bruno <span class="text-green">Omena</span>
+        </span>
+      </a>
+      <nav aria-label="Seções" class="-mx-2 flex gap-1 overflow-x-auto text-sm text-muted">
+        {
+          nav.map((item) => (
+            <a href={item.href} class="rounded-md px-2 py-1 whitespace-nowrap hover:text-green">
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
   </header>
 
-  <!-- TODO: trocar pelo seu texto -->
-  <article class="mt-8 space-y-4 leading-relaxed">
-    <p>
-      Olá! Eu sou o <strong>{profile.name}</strong>. Este é um texto provisório: aqui vai uma
-      apresentação curta sobre você, o que faz e com o que trabalha.
-    </p>
-    <p>
-      Use um ou dois parágrafos para contar sua experiência, os projetos de que mais se orgulha e o
-      que está estudando agora.
-    </p>
-  </article>
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-edge">
+      <div
+        aria-hidden="true"
+        class="absolute inset-y-0 right-0 w-full bg-radial-[ellipse_at_75%_60%] from-green/25 via-green-edge/20 to-transparent to-65% md:w-3/5"
+      >
+      </div>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-14 md:grid-cols-[1.15fr_1fr] md:py-20">
+        <div>
+          <h1 class="text-4xl leading-[1.08] font-light tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            Software sob medida que{" "}
+            <span class="font-normal text-green">faz o seu negócio vender mais.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg">
+            Eu sou o <strong class="font-medium text-ink">{profile.name}</strong>, desenvolvedor.
+            Crio sites, sistemas e automações para empresas de <span class="text-green">qualquer setor</span>,
+            da ideia ao ar, com um único foco: <span class="text-green">resultado</span>.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href={orcamento} icon="whatsapp">Quero um orçamento</Button>
+            <Button href={profile.githubUrl} icon="github" variant="green">Ver meu GitHub</Button>
+          </div>
+          <p class="mt-4 text-xs text-green/80">
+            Atendimento direto comigo. <span class="text-dim">Sem intermediários.</span>
+          </p>
+        </div>
+        <PhotoFrame
+          src={fotoHero}
+          alt={`${profile.name} sorrindo, com o mar ao fundo`}
+          badge="Disponível para novos projetos"
+          eager
+          class="mx-auto w-full max-w-sm md:mr-0 md:max-w-md"
+        />
+      </div>
+    </section>
 
-  <div class="mt-10">
-    <LinkButton label="Vamos conversar no WhatsApp" href={profile.whatsappUrl} icon="whatsapp" />
-  </div>
+    <!-- Serviços -->
+    <section id="servicos" class="scroll-mt-20 px-4 py-20">
+      <div class="mx-auto max-w-4xl">
+        <p class="text-center font-mono text-xs tracking-widest text-green uppercase">Serviços</p>
+        <h2 class="mt-3 text-center text-3xl font-light tracking-tight text-ink sm:text-4xl">
+          O que eu construo para você
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-center text-body">
+          Do site que apresenta a sua marca ao sistema que organiza a sua operação. Clique em um
+          serviço e me conte o que você precisa.
+        </p>
+        <ul class="mt-12 border-t border-edge">
+          {
+            services.map((s) => (
+              <li class="border-b border-edge">
+                <a
+                  href={whatsappLink(`Olá, Bruno! Tenho interesse em ${s.title.toLowerCase()}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 transition-colors hover:bg-green-surface/60 sm:grid-cols-[13rem_1fr_auto] sm:px-3"
+                >
+                  <span class="font-mono text-green">{s.slug}</span>
+                  <span class="col-start-1 text-body sm:col-start-2">
+                    <span class="font-medium text-ink">{s.title}.</span> {s.text}
+                  </span>
+                  <ArrowRight
+                    class="col-start-2 row-span-2 row-start-1 size-4 text-dim transition group-hover:translate-x-1 group-hover:text-green sm:col-start-3 sm:row-span-1"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Setores -->
+    <section id="setores" class="scroll-mt-20 border-y border-edge bg-band px-4 py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="font-mono text-xs tracking-widest text-green uppercase">Para qualquer setor</p>
+        <h2 class="mt-3 max-w-3xl text-3xl font-light tracking-tight text-ink sm:text-4xl">
+          Se o seu negócio tem um processo, ele pode ser{" "}
+          <span class="text-green">mais rápido, mais barato e mais lucrativo.</span>
+        </h2>
+        <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {
+            sectors.map(({ name, icon }) => {
+              const SectorIcon = sectorIcons[icon];
+              return (
+                <li class="flex items-center gap-3 rounded-lg border border-edge bg-surface px-4 py-3 text-sm text-ink">
+                  <SectorIcon class="size-4 shrink-0 text-green" aria-hidden="true" />
+                  {name}
+                </li>
+              );
+            })
+          }
+        </ul>
+        <p class="mt-6 text-sm text-muted">
+          Não achou o seu setor? <a
+            href={orcamento}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-green underline underline-offset-2">Me chama</a
+          >, a solução começa pelo seu problema, não pelo setor.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="scroll-mt-20 px-4 py-20">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <PhotoFrame
+          src={fotoSobre}
+          alt={`${profile.name} à beira-mar`}
+          class="mx-auto w-full max-w-sm"
+        />
+        <div>
+          <p class="font-mono text-xs tracking-widest text-green uppercase">Quem está por trás</p>
+          <h2 class="mt-3 text-3xl font-light tracking-tight text-ink sm:text-4xl">
+            Prazer, <span class="text-green">{profile.shortName}</span>.
+          </h2>
+          <div class="mt-6 space-y-4 leading-relaxed text-body">
+            <p>
+              Acredito que tecnologia boa é a que <span class="text-ink">gera resultado</span>. Por
+              isso, antes de escrever uma linha de código, eu entendo o seu negócio: quem é o seu
+              cliente, onde você perde tempo e onde está o dinheiro que ainda não entrou.
+            </p>
+            <p>
+              Você fala <span class="text-green">direto comigo</span>, do primeiro contato à entrega.
+              Sem intermediários, sem termos técnicos complicados e sem surpresas no caminho.
+            </p>
+          </div>
+          <ul class="mt-8 space-y-3">
+            {
+              highlights.map((item) => (
+                <li class="flex gap-3 text-body">
+                  <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-green-surface ring-1 ring-green-edge">
+                    <Check class="size-3 text-green" aria-hidden="true" />
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como trabalho -->
+    <section id="como-trabalho" class="scroll-mt-20 border-t border-edge px-4 py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="font-mono text-xs tracking-widest text-green uppercase">Como trabalho</p>
+        <h2 class="mt-3 text-3xl font-light tracking-tight text-ink sm:text-4xl">
+          Do primeiro “oi” ao projeto no ar
+        </h2>
+        <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            steps.map((step, i) => (
+              <li class="rounded-xl border border-edge bg-surface p-6 transition-colors hover:border-green-edge">
+                <span class="font-mono text-sm text-green">{String(i + 1).padStart(2, "0")}</span>
+                <h3 class="mt-3 text-lg font-medium text-ink">{step.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="px-4 pb-20">
+      <div class="relative mx-auto max-w-6xl overflow-hidden rounded-2xl border border-green-edge bg-green-surface">
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-radial-[ellipse_at_85%_100%] from-green/30 to-transparent to-60%"
+        >
+        </div>
+        <div class="relative">
+          <div class="p-8 sm:p-12">
+            <h2 class="max-w-xl text-3xl font-light tracking-tight text-ink sm:text-4xl">
+              Vamos tirar o seu projeto <span class="text-green">do papel?</span>
+            </h2>
+            <p class="mt-4 max-w-lg text-body">
+              Me conte a sua ideia no WhatsApp. O orçamento é sem compromisso, e você sai da conversa
+              sabendo exatamente o caminho para chegar lá.
+            </p>
+            <div class="mt-8">
+              <Button href={orcamento} icon="whatsapp">Falar com o Bruno agora</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-edge px-4 py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-dim">
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <div class="flex gap-5">
+        <a href={withBase("/")} class="hover:text-green">Links</a>
+        <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-green">
+          GitHub
+        </a>
+        <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer" class="hover:text-green">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
 </Base>

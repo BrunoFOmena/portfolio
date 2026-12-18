@@ -20,8 +20,9 @@ Página de links pessoal, no estilo "link na bio", com acesso ao WhatsApp e a um
 | **Recursos de CSS moderno** | Cores em `oklch()`, dark mode automático, container queries e `:has()` |
 | **View Transitions** (nativo do Astro) | Transição suave entre a página de links e a `/sobre` |
 | **Lucide** + **Simple Icons** | Ícones gerais e o logo do WhatsApp |
-| **Fontsource** (Inter ou Geist) | Fonte moderna auto-hospedada, sem depender do Google Fonts |
-| **astro:assets** | Otimiza a foto automaticamente (WebP/AVIF, tamanho certo) |
+| **Fontsource** (Onest + JetBrains Mono) | Fontes auto-hospedadas, sem depender do Google Fonts |
+| **astro:assets** | Otimiza as fotos automaticamente (WebP, vários tamanhos) |
+| **sharp** | Trata as fotos originais: corrige a rotação, remove metadados e gera avatar e prévia |
 
 ### Qualidade
 
@@ -55,10 +56,23 @@ pnpm lint        # lint e formatação (Biome)
 
 | Arquivo | O que muda |
 |---|---|
-| `src/data/profile.ts` | Nome, bio, foto e número do WhatsApp |
+| `src/data/profile.ts` | Nome, bio, GitHub e número do WhatsApp |
 | `src/data/links.ts` | Botões da página inicial |
-| `src/pages/sobre.astro` | Texto da página "Quem sou eu" |
-| `src/styles/global.css` | Cores e arredondamento (variáveis do tema) |
+| `src/data/sobre.ts` | Serviços, setores, diferenciais e etapas da página "Quem sou eu" |
+| `src/pages/sobre.astro` | Textos e layout da página "Quem sou eu" |
+| `src/styles/global.css` | Cores e fontes (variáveis do tema) |
+
+## Fotos
+
+As fotos originais ficam na raiz do projeto e fora do git:
+
+| Original | Uso |
+|---|---|
+| `IMG_1455.jpg` (convertida do HEIC) | Avatar e imagem de prévia no WhatsApp |
+| `IMG_1457.HEIC` | Foto da abertura da página "Quem sou eu" |
+| `IMG_1456.JPG.jpeg` | Foto da seção "Prazer, Bruno" |
+
+Para trocar uma foto, substitua o original e rode `node scripts/prepare-images.mjs`. O script corrige a rotação, remove os metadados (como a localização) e gera `src/assets/foto-hero.jpg`, `src/assets/foto-sobre.jpg`, `src/assets/avatar.jpg` e `public/og.jpg`. Fotos em HEIC de verdade precisam ser convertidas para JPG antes.
 
 ## Deploy
 

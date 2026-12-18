@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import { getImage } from "astro:assets";
 import { profile } from "../data/profile";
 import { withBase } from "../lib/url";
 
@@ -11,21 +10,16 @@ interface Props {
 
 const { title = profile.name, description = profile.bio } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-
-// Imagem de prévia (WhatsApp, redes sociais): usa a foto do perfil, se houver.
-const ogImage = profile.photo
-  ? new URL(
-      (await getImage({ src: profile.photo, width: 600, height: 600, format: "jpg" })).src,
-      Astro.site,
-    )
-  : undefined;
+const ogImage = new URL(withBase("/og.jpg"), Astro.site);
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  description: profile.bio,
+  jobTitle: profile.bio,
   url: new URL(withBase("/"), Astro.site).href,
+  image: ogImage.href,
+  sameAs: [profile.githubUrl],
 };
 ---
 
@@ -38,8 +32,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-    <meta name="theme-color" content="#f3f1fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16131f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#050806" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="pt_BR" />
@@ -47,9 +40,9 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogImage && <meta property="og:image:width" content="600" />}
-    {ogImage && <meta property="og:image:height" content="600" />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -57,11 +50,6 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="font-sans">
-    <main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-14 pb-8 sm:pt-20">
-      <slot />
-      <footer class="mt-auto pt-12 text-center text-xs text-muted">
-        © {new Date().getFullYear()} {profile.name}
-      </footer>
-    </main>
+    <slot />
   </body>
 </html>

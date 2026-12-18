@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Proporção da moldura: retrato (4:5) ou quadrado. */
+  shape?: "portrait" | "square";
+  /** Selo opcional no canto inferior da foto. */
+  badge?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { src, alt, shape = "portrait", badge, eager = false, class: className } = Astro.props;
+---
+
+<figure class:list={["relative pr-3 pb-3", className]}>
+  <!-- Moldura verde deslocada, atrás da foto -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 top-3 left-3 rounded-2xl border border-green-edge bg-green-surface"
+  >
+  </div>
+  <div
+    class="relative overflow-hidden rounded-2xl border border-edge-strong shadow-[0_24px_64px_-24px] shadow-green/25"
+  >
+    <Image
+      src={src}
+      alt={alt}
+      widths={[400, 640, 960]}
+      sizes="(min-width: 768px) 28rem, 90vw"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+      class:list={["w-full object-cover", shape === "square" ? "aspect-square" : "aspect-[4/5]"]}
+    />
+    {
+      badge && (
+        <figcaption class="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-green-edge bg-bg/80 px-3 py-1.5 text-xs text-ink backdrop-blur-md">
+          <span class="relative flex size-2">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-green opacity-60" />
+            <span class="relative inline-flex size-2 rounded-full bg-green" />
+          </span>
+          {badge}
+        </figcaption>
+      )
+    }
+  </div>
+</figure>

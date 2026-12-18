@@ -1,12 +1,11 @@
+import type { IconName } from "../components/Icon.astro";
 import { profile } from "./profile";
-
-export type LinkIcon = "whatsapp" | "user";
 
 export interface LinkItem {
   label: string;
   /** URL externa completa, ou caminho interno começando com "/". */
   href: string;
-  icon: LinkIcon;
+  icon: IconName;
 }
 
 /** Botões da página inicial, na ordem em que aparecem. */

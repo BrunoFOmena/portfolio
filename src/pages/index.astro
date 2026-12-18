@@ -1,5 +1,6 @@
 ---
 import Avatar from "../components/Avatar.astro";
+import Icon from "../components/Icon.astro";
 import LinkButton from "../components/LinkButton.astro";
 import { links } from "../data/links";
 import { profile } from "../data/profile";
@@ -7,21 +8,43 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base>
-  <header class="flex flex-col items-center text-center">
-    <Avatar />
-    <h1 class="mt-4 text-xl font-bold tracking-tight">{profile.name}</h1>
-    <p class="mt-1 text-sm text-muted">{profile.bio}</p>
-  </header>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-96 bg-radial-[ellipse_at_50%_0%] from-green/15 to-transparent to-70%"
+  >
+  </div>
 
-  <nav aria-label="Links" class="mt-8">
-    <ul class="flex flex-col gap-3">
-      {
-        links.map((link) => (
-          <li>
-            <LinkButton {...link} />
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+  <main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-14 pb-8 sm:pt-20">
+    <header class="flex flex-col items-center text-center">
+      <Avatar size={104} class="ring-2 ring-green/60 ring-offset-4 ring-offset-bg" />
+      <h1 class="mt-5 text-xl font-semibold tracking-tight text-ink">{profile.name}</h1>
+      <p class="mt-1 font-mono text-sm text-green">{profile.bio}</p>
+    </header>
+
+    <nav aria-label="Links" class="mt-8">
+      <ul class="flex flex-col gap-3">
+        {
+          links.map((link) => (
+            <li>
+              <LinkButton {...link} />
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      href={profile.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub (abre em nova aba)"
+      class="mx-auto mt-8 grid size-11 place-items-center rounded-full border border-green-edge bg-green-surface text-green transition hover:scale-105 hover:border-green/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+    >
+      <Icon name="github" class="size-5" />
+    </a>
+
+    <footer class="mt-auto pt-12 text-center text-xs text-dim">
+      © {new Date().getFullYear()} {profile.name}
+    </footer>
+  </main>
 </Base>

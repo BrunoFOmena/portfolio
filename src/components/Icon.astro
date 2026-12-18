@@ -1,20 +1,22 @@
 ---
 import { UserRound } from "@lucide/astro";
-import { siWhatsapp } from "simple-icons";
-import type { LinkIcon } from "../data/links";
+import { siGithub, siWhatsapp } from "simple-icons";
+
+export type IconName = "whatsapp" | "github" | "user";
 
 interface Props {
-  name: LinkIcon;
+  name: IconName;
   class?: string;
 }
 
 const { name, class: className } = Astro.props;
+const brand = { whatsapp: siWhatsapp, github: siGithub }[name as "whatsapp" | "github"];
 ---
 
 {
-  name === "whatsapp" ? (
+  brand ? (
     <svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={siWhatsapp.path} />
+      <path d={brand.path} />
     </svg>
   ) : (
     <UserRound class={className} aria-hidden="true" />

@@ -1,0 +1,31 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  href: string;
+  icon?: IconName;
+  /** primary: verde preenchido. green: contorno verde (como o botão do GitHub). */
+  variant?: "primary" | "green";
+  class?: string;
+}
+
+const { href, icon, variant = "primary", class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green",
+    variant === "primary" &&
+      "bg-green text-green-ink hover:bg-green-strong hover:shadow-[0_0_32px_-6px] hover:shadow-green/50",
+    variant === "green" &&
+      "border border-green-edge bg-green-surface text-green hover:border-green/60 hover:bg-green-edge/40",
+    className,
+  ]}
+>
+  {icon && <Icon name={icon} class="size-4" />}
+  <slot />
+  <span class="sr-only"> (abre em nova aba)</span>
+</a>

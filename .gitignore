@@ -17,3 +17,11 @@ pnpm-debug.log*
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# fotos originais (as versões tratadas ficam em src/assets)
+/IMG1.png
+/IGM2.png
+/IMG3.png
+/IMG_*.HEIC
+/IMG_*.jpg
+/IMG_*.jpeg
