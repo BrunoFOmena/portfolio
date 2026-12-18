@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Transição suave entre páginas, só com CSS (sem JavaScript). */
+@view-transition {
+  navigation: auto;
+}
+
+/*
+ * Tema: todo o visual sai destas variáveis.
+ * light-dark(claro, escuro) segue o tema do sistema automaticamente.
+ */
+:root {
+  color-scheme: light dark;
+
+  --page-from: light-dark(oklch(97% 0.025 285), oklch(19% 0.04 285));
+  --page-to: light-dark(oklch(95% 0.04 45), oklch(17% 0.035 30));
+  --ink: light-dark(oklch(22% 0.03 285), oklch(96% 0.01 285));
+  --muted: light-dark(oklch(48% 0.03 285), oklch(75% 0.02 285));
+
+  --btn: light-dark(oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.07));
+  --btn-hover: light-dark(oklch(100% 0 0), oklch(100% 0 0 / 0.12));
+  --btn-border: light-dark(oklch(22% 0.03 285 / 0.08), oklch(100% 0 0 / 0.12));
+  --btn-ink: var(--ink);
+  --btn-radius: 1rem;
+
+  --accent: light-dark(oklch(52% 0.22 285), oklch(72% 0.16 285));
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-btn-border: var(--btn-border);
+  --color-btn-ink: var(--btn-ink);
+  --color-accent: var(--accent);
+  --radius-btn: var(--btn-radius);
+}
+
+body {
+  min-height: 100dvh;
+  background: linear-gradient(160deg, var(--page-from), var(--page-to)) fixed;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: precisa vencer qualquer transição para respeitar a preferência de acessibilidade */
+    transition: none !important;
+  }
+}

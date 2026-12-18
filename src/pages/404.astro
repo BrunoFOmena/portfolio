@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/url";
+---
+
+<Base title="Página não encontrada">
+  <div class="my-auto text-center">
+    <p class="text-6xl font-bold text-accent">404</p>
+    <h1 class="mt-4 text-xl font-semibold">Página não encontrada</h1>
+    <a href={withBase("/")} class="mt-6 inline-block text-sm text-muted underline hover:text-ink">
+      Voltar para o início
+    </a>
+  </div>
+</Base>

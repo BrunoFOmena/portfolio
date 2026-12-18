@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import { profile } from "../data/profile";
+
+const initials = profile.name
+  .split(/\s+/)
+  .map((part) => part[0])
+  .slice(0, 2)
+  .join("")
+  .toUpperCase();
+---
+
+{
+  profile.photo ? (
+    <Image
+      src={profile.photo}
+      alt={`Foto de ${profile.name}`}
+      width={192}
+      height={192}
+      loading="eager"
+      fetchpriority="high"
+      class="size-24 rounded-full object-cover shadow-lg ring-4 ring-white/60 dark:ring-white/10"
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={profile.name}
+      class="grid size-24 place-items-center rounded-full bg-linear-to-br from-[#6d5dfc] to-[#c2410c] text-3xl font-bold text-white shadow-lg ring-4 ring-white/60 dark:ring-white/10"
+    >
+      {initials}
+    </div>
+  )
+}

@@ -1,0 +1,23 @@
+---
+import type { LinkItem } from "../data/links";
+import { isExternal, withBase } from "../lib/url";
+import Icon from "./Icon.astro";
+
+type Props = LinkItem;
+
+const { label, href, icon } = Astro.props;
+const external = isExternal(href);
+---
+
+<a
+  href={external ? href : withBase(href)}
+  {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+  class="group relative flex min-h-14 w-full items-center justify-center rounded-btn border border-btn-border bg-btn px-14 py-3 text-center font-medium text-btn-ink shadow-sm backdrop-blur-sm transition duration-200 ease-out hover:scale-[1.02] hover:bg-btn-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.99]"
+>
+  <Icon
+    name={icon}
+    class="absolute left-4 size-6 opacity-80 transition-opacity group-hover:opacity-100"
+  />
+  <span>{label}</span>
+  {external && <span class="sr-only"> (abre em nova aba)</span>}
+</a>

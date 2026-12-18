@@ -1,0 +1,22 @@
+---
+import { UserRound } from "@lucide/astro";
+import { siWhatsapp } from "simple-icons";
+import type { LinkIcon } from "../data/links";
+
+interface Props {
+  name: LinkIcon;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+{
+  name === "whatsapp" ? (
+    <svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={siWhatsapp.path} />
+    </svg>
+  ) : (
+    <UserRound class={className} aria-hidden="true" />
+  )
+}

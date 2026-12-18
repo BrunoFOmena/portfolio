@@ -1,0 +1,39 @@
+---
+import { ArrowLeft } from "@lucide/astro";
+import Avatar from "../components/Avatar.astro";
+import LinkButton from "../components/LinkButton.astro";
+import { profile } from "../data/profile";
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/url";
+---
+
+<Base title={`Quem sou eu | ${profile.name}`}>
+  <a
+    href={withBase("/")}
+    class="-ml-2 inline-flex w-fit items-center gap-1 rounded-lg px-2 py-1 text-sm text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+  >
+    <ArrowLeft class="size-4" aria-hidden="true" />
+    Voltar
+  </a>
+
+  <header class="mt-6 flex flex-col items-center text-center">
+    <Avatar />
+    <h1 class="mt-4 text-2xl font-bold tracking-tight">Quem sou eu</h1>
+  </header>
+
+  <!-- TODO: trocar pelo seu texto -->
+  <article class="mt-8 space-y-4 leading-relaxed">
+    <p>
+      Olá! Eu sou o <strong>{profile.name}</strong>. Este é um texto provisório: aqui vai uma
+      apresentação curta sobre você, o que faz e com o que trabalha.
+    </p>
+    <p>
+      Use um ou dois parágrafos para contar sua experiência, os projetos de que mais se orgulha e o
+      que está estudando agora.
+    </p>
+  </article>
+
+  <div class="mt-10">
+    <LinkButton label="Vamos conversar no WhatsApp" href={profile.whatsappUrl} icon="whatsapp" />
+  </div>
+</Base>

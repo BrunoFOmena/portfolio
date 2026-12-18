@@ -1,0 +1,27 @@
+---
+import Avatar from "../components/Avatar.astro";
+import LinkButton from "../components/LinkButton.astro";
+import { links } from "../data/links";
+import { profile } from "../data/profile";
+import Base from "../layouts/Base.astro";
+---
+
+<Base>
+  <header class="flex flex-col items-center text-center">
+    <Avatar />
+    <h1 class="mt-4 text-xl font-bold tracking-tight">{profile.name}</h1>
+    <p class="mt-1 text-sm text-muted">{profile.bio}</p>
+  </header>
+
+  <nav aria-label="Links" class="mt-8">
+    <ul class="flex flex-col gap-3">
+      {
+        links.map((link) => (
+          <li>
+            <LinkButton {...link} />
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</Base>
