@@ -25,3 +25,6 @@ pnpm-debug.log*
 /IMG_*.HEIC
 /IMG_*.jpg
 /IMG_*.jpeg
+
+# originais dos projetos (as versões tratadas ficam em src/assets/projetos e public/projetos)
+/PORTFOLIO/

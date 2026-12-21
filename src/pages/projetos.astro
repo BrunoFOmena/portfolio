@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import { ArrowLeft, X } from "@lucide/astro";
+import Button from "../components/Button.astro";
+import { profile, whatsappLink } from "../data/profile";
+import { projects } from "../data/projetos";
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/url";
+---
+
+<Base
+  title={`Projetos | ${profile.name}`}
+  description="Sistemas que eu desenvolvi, com vídeo de demonstração e telas."
+>
+  <main class="mx-auto w-full max-w-5xl px-4 pt-8 pb-16 sm:pt-12">
+    <a
+      href={withBase("/")}
+      class="-ml-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm text-muted transition-colors hover:text-green focus-visible:outline-2 focus-visible:outline-green"
+    >
+      <ArrowLeft class="size-4" aria-hidden="true" />
+      Voltar
+    </a>
+    <h1 class="mt-6 text-4xl font-light tracking-tight text-ink sm:text-5xl">Projetos</h1>
+    <nav aria-label="Projetos" class="mt-5 flex flex-wrap gap-2">
+      {
+        projects.map((project) => (
+          <a
+            href={`#${project.slug}`}
+            class="rounded-lg border border-green-edge bg-green-surface px-4 py-2.5 text-sm font-medium text-green transition-colors hover:border-green/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+          >
+            {project.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      projects.map((project) => (
+        <section
+          id={project.slug}
+          aria-labelledby={`${project.slug}-titulo`}
+          class="mt-10 scroll-mt-8 border-t not-first-of-type:mt-20 border-edge pt-10"
+        >
+          <h2
+            id={`${project.slug}-titulo`}
+            class="text-3xl font-light tracking-tight text-green sm:text-4xl"
+          >
+            {project.name}
+          </h2>
+          <p class="mt-2 font-medium text-ink">{project.category}</p>
+          <p class="mt-2 max-w-2xl leading-relaxed text-body">{project.description}</p>
+
+          {/* biome-ignore lint/a11y/useMediaCaption: as mensagens do vídeo já aparecem escritas na tela */}
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster={withBase(`/projetos/${project.slug}/capa.jpg`)}
+            aria-label={`Vídeo de demonstração: ${project.name}`}
+            class="mt-8 aspect-video w-full rounded-xl border border-edge-strong bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+          >
+            <source src={withBase(`/projetos/${project.slug}/demo.mp4`)} type="video/mp4" />
+          </video>
+
+          <ul class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2">
+            {project.screens.map((screen, i) => {
+              const id = `${project.slug}-tela-${i + 1}`;
+              return (
+                <li>
+                  <button
+                    type="button"
+                    popovertarget={id}
+                    aria-label={`Ampliar tela: ${screen.title}`}
+                    class="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-edge-strong transition-colors hover:border-green/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+                  >
+                    <Image
+                      src={screen.image}
+                      alt=""
+                      widths={[480, 800, 1200]}
+                      sizes="(min-width: 1024px) 31rem, (min-width: 640px) 48vw, 92vw"
+                      class="w-full"
+                    />
+                  </button>
+                  <h3 class="mt-4 font-medium text-ink">{screen.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{screen.text}</p>
+
+                  {/* Tela ampliada: popover nativo do navegador, sem JavaScript. */}
+                  <div
+                    id={id}
+                    popover
+                    role="dialog"
+                    aria-label={screen.title}
+                    style={`max-width: min(100vw, calc((100dvh - 6rem) * ${screen.image.width / screen.image.height}))`}
+                    class="m-auto max-h-dvh w-full bg-transparent p-2 backdrop:bg-black/85 sm:p-4"
+                  >
+                    <div class="flex items-center justify-between pb-2 text-ink">
+                      <p class="font-medium">{screen.title}</p>
+                      <button
+                        type="button"
+                        popovertarget={id}
+                        popovertargetaction="hide"
+                        aria-label="Fechar"
+                        class="grid size-11 cursor-pointer place-items-center rounded-lg hover:text-green focus-visible:outline-2 focus-visible:outline-green"
+                      >
+                        <X class="size-5" aria-hidden="true" />
+                      </button>
+                    </div>
+                    {/* No celular a tela fica maior que a largura e rola para o lado, para dar para ler. */}
+                    <div class="overflow-x-auto rounded-lg">
+                      <Image
+                        src={screen.image}
+                        alt={`${project.name}, tela ${screen.title}: ${screen.text}`}
+                        width={2000}
+                        class="w-full max-w-none min-w-[52rem]"
+                      />
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p class="mt-10 text-sm text-muted">Os dados que aparecem nas telas são fictícios.</p>
+          <div class="mt-5">
+            <Button
+              href={whatsappLink(
+                `Olá, Bruno! Vi o projeto ${project.name} no seu portfólio e quero saber mais.`,
+              )}
+              icon="whatsapp"
+            >
+              Quero um sistema assim
+            </Button>
+          </div>
+        </section>
+      ))
+    }
+
+    <footer class="mt-16 border-t border-edge pt-8 text-sm text-dim">
+      © {new Date().getFullYear()} {profile.name}
+    </footer>
+  </main>
+</Base>

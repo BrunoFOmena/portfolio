@@ -1,8 +1,8 @@
 ---
-import { UserRound } from "@lucide/astro";
+import { FolderOpen, UserRound } from "@lucide/astro";
 import { siGithub, siWhatsapp } from "simple-icons";
 
-export type IconName = "whatsapp" | "github" | "user";
+export type IconName = "whatsapp" | "github" | "user" | "projects";
 
 interface Props {
   name: IconName;
@@ -18,6 +18,8 @@ const brand = { whatsapp: siWhatsapp, github: siGithub }[name as "whatsapp" | "g
     <svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d={brand.path} />
     </svg>
+  ) : name === "projects" ? (
+    <FolderOpen class={className} aria-hidden="true" />
   ) : (
     <UserRound class={className} aria-hidden="true" />
   )

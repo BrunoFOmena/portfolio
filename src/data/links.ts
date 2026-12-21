@@ -11,5 +11,6 @@ export interface LinkItem {
 /** Botões da página inicial, na ordem em que aparecem. */
 export const links: LinkItem[] = [
   { label: "Fale comigo no WhatsApp", href: profile.whatsappUrl, icon: "whatsapp" },
+  { label: "Projetos", href: "/projetos", icon: "projects" },
   { label: "Quem sou eu", href: "/sobre", icon: "user" },
 ];

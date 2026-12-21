@@ -58,6 +58,7 @@ pnpm lint        # lint e formatação (Biome)
 |---|---|
 | `src/data/profile.ts` | Nome, bio, GitHub e número do WhatsApp |
 | `src/data/links.ts` | Botões da página inicial |
+| `src/data/projetos.ts` | Projetos da página "Projetos" (textos e telas) |
 | `src/data/sobre.ts` | Serviços, setores, diferenciais e etapas da página "Quem sou eu" |
 | `src/pages/sobre.astro` | Textos e layout da página "Quem sou eu" |
 | `src/styles/global.css` | Cores e fontes (variáveis do tema) |
@@ -73,6 +74,15 @@ As fotos originais ficam na raiz do projeto e fora do git:
 | `IMG_1456.JPG.jpeg` | Foto da seção "Prazer, Bruno" |
 
 Para trocar uma foto, substitua o original e rode `node scripts/prepare-images.mjs`. O script corrige a rotação, remove os metadados (como a localização) e gera `src/assets/foto-hero.jpg`, `src/assets/foto-sobre.jpg`, `src/assets/avatar.jpg` e `public/og.jpg`. Fotos em HEIC de verdade precisam ser convertidas para JPG antes.
+
+## Projetos
+
+Os originais (vídeo e prints) ficam em `PORTFOLIO/`, fora do git. Para adicionar um projeto:
+
+1. Inclua o projeto em `scripts/prepare-project.mjs` e rode `node scripts/prepare-project.mjs nome-do-projeto` (precisa do ffmpeg)
+2. Inclua os textos e as telas em `src/data/projetos.ts`
+
+O script gera `public/projetos/<nome>/` (vídeo e capa) e `src/assets/projetos/<nome>/` (telas).
 
 ## Deploy
 
