@@ -3,16 +3,22 @@ import {
   ArrowRight,
   Briefcase,
   Building,
+  CalendarX,
   Check,
   Factory,
+  FileClock,
   GraduationCap,
+  HandCoins,
   Landmark,
+  Megaphone,
   Scale,
   ShoppingBag,
   Sparkles,
   Sprout,
   Stethoscope,
+  TrendingDown,
   Truck,
+  UserX,
   UtensilsCrossed,
 } from "@lucide/astro";
 import fotoHero from "../assets/foto-hero.jpg";
@@ -21,11 +27,12 @@ import Avatar from "../components/Avatar.astro";
 import Button from "../components/Button.astro";
 import PhotoFrame from "../components/PhotoFrame.astro";
 import { profile, whatsappLink } from "../data/profile";
-import { highlights, sectors, services, steps } from "../data/sobre";
+import { highlights, leaks, sectors, services, steps } from "../data/sobre";
 import Base from "../layouts/Base.astro";
 import { withBase } from "../lib/url";
 
 const nav = [
+  { href: "#onde-escapa", label: "Onde o dinheiro escapa" },
   { href: "#servicos", label: "Serviços" },
   { href: "#setores", label: "Setores" },
   { href: "#sobre", label: "Sobre" },
@@ -47,17 +54,19 @@ const sectorIcons = {
   Scale,
 };
 
-const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto.");
+const leakIcons = { UserX, FileClock, CalendarX, TrendingDown, Megaphone, HandCoins };
+
+const orcamento = whatsappLink("Olá, Bruno! Quero descobrir onde meu negócio pode faturar mais.");
 ---
 
 <Base
-  title={`${profile.name} | Desenvolvimento de sites, sistemas e automações`}
-  description="Sites, sistemas web, automações e integrações sob medida para empresas de qualquer setor. Fale direto com o desenvolvedor e peça seu orçamento."
+  title={`${profile.name} | Dashboards e análise de dados para faturar mais`}
+  description="Dashboards e ferramentas que analisam os dados do seu negócio e mostram onde você está perdendo dinheiro. Fale direto com o desenvolvedor."
 >
   <!-- Faixa de destaque -->
   <div class="border-b border-edge bg-band px-4 py-2 text-center text-xs text-body sm:text-sm">
-    <span class="text-green">✦</span> Orçamento{" "}
-    <span class="text-green">sem compromisso</span> para o seu projeto.{" "}
+    <span class="text-green">✦</span> Conversa inicial{" "}
+    <span class="text-green">sem compromisso</span> sobre o faturamento do seu negócio.{" "}
     <a
       href={orcamento}
       target="_blank"
@@ -100,16 +109,17 @@ const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto
       <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-14 md:grid-cols-[1.15fr_1fr] md:py-20">
         <div>
           <h1 class="text-4xl leading-[1.08] font-light tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            Software sob medida que{" "}
-            <span class="font-normal text-green">faz o seu negócio vender mais.</span>
+            Eu encontro onde o seu negócio perde dinheiro{" "}
+            <span class="font-normal text-green">e te ajudo a faturar mais.</span>
           </h1>
           <p class="mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg">
             Eu sou o <strong class="font-medium text-ink">{profile.name}</strong>, desenvolvedor.
-            Crio sites, sistemas e automações para empresas de <span class="text-green">qualquer setor</span>,
-            da ideia ao ar, com um único foco: <span class="text-green">resultado</span>.
+            Construo <span class="text-green">dashboards e ferramentas</span> que analisam os dados do seu
+            negócio e mostram, com números, as falhas que estão segurando o seu{" "}
+            <span class="text-green">faturamento</span>.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <Button href={orcamento} icon="whatsapp">Quero um orçamento</Button>
+            <Button href={orcamento} icon="whatsapp">Quero faturar mais</Button>
             <Button href={profile.githubUrl} icon="github" variant="green">Ver meu GitHub</Button>
           </div>
           <p class="mt-4 text-xs text-green/80">
@@ -126,15 +136,44 @@ const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto
       </div>
     </section>
 
+    <!-- Onde o dinheiro escapa -->
+    <section id="onde-escapa" class="scroll-mt-20 border-b border-edge bg-band px-4 py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="font-mono text-xs tracking-widest text-green uppercase">Onde o dinheiro escapa</p>
+        <h2 class="mt-3 max-w-3xl text-3xl font-light tracking-tight text-ink sm:text-4xl">
+          Quase todo negócio deixa dinheiro na mesa.{" "}
+          <span class="text-green">Os dados mostram onde.</span>
+        </h2>
+        <p class="mt-4 max-w-2xl text-body">
+          Estas são algumas das falhas que uma boa análise costuma revelar. O diagnóstico mostra quais
+          acontecem no seu negócio e quanto cada uma custa.
+        </p>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            leaks.map(({ icon, title, text }) => {
+              const LeakIcon = leakIcons[icon];
+              return (
+                <li class="rounded-xl border border-edge bg-surface p-6 transition-colors hover:border-green-edge">
+                  <LeakIcon class="size-5 text-green" aria-hidden="true" />
+                  <h3 class="mt-4 font-medium text-ink">{title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </section>
+
     <!-- Serviços -->
     <section id="servicos" class="scroll-mt-20 px-4 py-20">
       <div class="mx-auto max-w-4xl">
         <p class="text-center font-mono text-xs tracking-widest text-green uppercase">Serviços</p>
         <h2 class="mt-3 text-center text-3xl font-light tracking-tight text-ink sm:text-4xl">
-          O que eu construo para você
+          Dos dados ao faturamento
         </h2>
         <p class="mx-auto mt-4 max-w-2xl text-center text-body">
-          Do site que apresenta a sua marca ao sistema que organiza a sua operação. Clique em um
+          Primeiro eu encontro as falhas. Depois construo o que for preciso para corrigir. Clique em um
           serviço e me conte o que você precisa.
         </p>
         <ul class="mt-12 border-t border-edge">
@@ -168,8 +207,8 @@ const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto
       <div class="mx-auto max-w-6xl">
         <p class="font-mono text-xs tracking-widest text-green uppercase">Para qualquer setor</p>
         <h2 class="mt-3 max-w-3xl text-3xl font-light tracking-tight text-ink sm:text-4xl">
-          Se o seu negócio tem um processo, ele pode ser{" "}
-          <span class="text-green">mais rápido, mais barato e mais lucrativo.</span>
+          Se o seu negócio gera dados, ele pode{" "}
+          <span class="text-green">faturar mais com eles.</span>
         </h2>
         <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {
@@ -210,9 +249,9 @@ const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto
           </h2>
           <div class="mt-6 space-y-4 leading-relaxed text-body">
             <p>
-              Acredito que tecnologia boa é a que <span class="text-ink">gera resultado</span>. Por
-              isso, antes de escrever uma linha de código, eu entendo o seu negócio: quem é o seu
-              cliente, onde você perde tempo e onde está o dinheiro que ainda não entrou.
+              Todo negócio já tem as respostas que precisa: elas estão nos próprios dados, espalhadas
+              em planilhas, sistemas e conversas. O meu trabalho é organizar esses números e mostrar{" "}
+              <span class="text-ink">onde está o dinheiro que ainda não entrou</span>.
             </p>
             <p>
               Você fala <span class="text-green">direto comigo</span>, do primeiro contato à entrega.
@@ -240,7 +279,7 @@ const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto
       <div class="mx-auto max-w-6xl">
         <p class="font-mono text-xs tracking-widest text-green uppercase">Como trabalho</p>
         <h2 class="mt-3 text-3xl font-light tracking-tight text-ink sm:text-4xl">
-          Do primeiro “oi” ao projeto no ar
+          Dos seus dados ao faturamento
         </h2>
         <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {
@@ -267,14 +306,14 @@ const orcamento = whatsappLink("Olá, Bruno! Quero um orçamento para um projeto
         <div class="relative">
           <div class="p-8 sm:p-12">
             <h2 class="max-w-xl text-3xl font-light tracking-tight text-ink sm:text-4xl">
-              Vamos tirar o seu projeto <span class="text-green">do papel?</span>
+              Quanto o seu negócio está <span class="text-green">deixando na mesa?</span>
             </h2>
             <p class="mt-4 max-w-lg text-body">
-              Me conte a sua ideia no WhatsApp. O orçamento é sem compromisso, e você sai da conversa
-              sabendo exatamente o caminho para chegar lá.
+              Me chama no WhatsApp e me conta como funciona o seu negócio. A primeira conversa é sem
+              compromisso, e você já sai sabendo quais números olhar primeiro.
             </p>
             <div class="mt-8">
-              <Button href={orcamento} icon="whatsapp">Falar com o Bruno agora</Button>
+              <Button href={orcamento} icon="whatsapp">Quero faturar mais</Button>
             </div>
           </div>
         </div>

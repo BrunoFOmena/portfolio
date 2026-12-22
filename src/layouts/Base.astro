@@ -16,7 +16,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: profile.bio,
+  jobTitle: "Desenvolvedor",
   url: new URL(withBase("/"), Astro.site).href,
   image: ogImage.href,
   sameAs: [profile.githubUrl],

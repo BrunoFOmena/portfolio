@@ -13,7 +13,7 @@ export function whatsappLink(message = "Olá! Vim pelo seu portfólio."): string
 export const profile = {
   name: "Bruno Feliciano de Omena",
   shortName: "Bruno",
-  bio: "Desenvolvedor",
+  bio: "Dashboards e dados para você faturar mais",
   avatar,
   githubUrl: "https://github.com/BrunoFOmena",
   whatsappUrl: whatsappLink(),

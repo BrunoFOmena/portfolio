@@ -2,36 +2,70 @@
 
 export const services = [
   {
-    slug: "/sites",
-    title: "Sites e landing pages",
-    text: "Rápidos, bonitos e feitos para transformar visitantes em clientes.",
-  },
-  {
-    slug: "/sistemas",
-    title: "Sistemas web",
-    text: "Sob medida para organizar sua operação: cadastros, agendamentos, painéis e relatórios.",
-  },
-  {
-    slug: "/automacoes",
-    title: "Automações",
-    text: "Acabe com tarefas repetitivas e devolva horas de trabalho para a sua equipe.",
-  },
-  {
-    slug: "/integracoes",
-    title: "Integrações",
-    text: "Conecte o que você já usa: WhatsApp, planilhas, ERPs, meios de pagamento e APIs.",
-  },
-  {
-    slug: "/apis",
-    title: "APIs e back-end",
-    text: "Back-end robusto em Python, seguro e pronto para crescer junto com o seu negócio.",
+    slug: "/diagnostico",
+    title: "Diagnóstico de faturamento",
+    text: "Analiso os dados do seu negócio e entrego as falhas que estão custando dinheiro, em ordem de impacto.",
   },
   {
     slug: "/dashboards",
     title: "Dashboards",
-    text: "Os números do seu negócio em tempo real, para decidir com dados e não com achismo.",
+    text: "Os números que importam em uma tela só, para decidir com dados e não com achismo.",
+  },
+  {
+    slug: "/ferramentas",
+    title: "Ferramentas de análise",
+    text: "Sob medida para o seu negócio: cruzam vendas, clientes e custos e mostram o que precisa de atenção.",
+  },
+  {
+    slug: "/integracoes",
+    title: "Integração de dados",
+    text: "Junto o que está espalhado em planilhas, sistema, WhatsApp e pagamentos em um lugar só.",
+  },
+  {
+    slug: "/automacoes",
+    title: "Automações",
+    text: "Corrigem as falhas encontradas: recuperam clientes, cobram follow-up e acabam com o trabalho manual.",
+  },
+  {
+    slug: "/sistemas",
+    title: "Sistemas sob medida",
+    text: "Quando a planilha não dá mais conta, um sistema feito para a sua operação.",
   },
 ];
+
+/** Onde o faturamento costuma escapar (seção "Onde o dinheiro escapa"). */
+export const leaks = [
+  {
+    icon: "UserX",
+    title: "Clientes que não voltam",
+    text: "Quem comprou uma vez e sumiu, sem ninguém perceber.",
+  },
+  {
+    icon: "FileClock",
+    title: "Orçamentos parados",
+    text: "Propostas enviadas que nunca receberam um follow-up.",
+  },
+  {
+    icon: "CalendarX",
+    title: "Agenda furada",
+    text: "Faltas e horários vagos que viram receita perdida todo mês.",
+  },
+  {
+    icon: "TrendingDown",
+    title: "Serviços que dão prejuízo",
+    text: "O que vende muito, mas deixa pouca margem no fim do mês.",
+  },
+  {
+    icon: "Megaphone",
+    title: "Marketing sem retorno",
+    text: "Dinheiro investido em canais que não trazem cliente.",
+  },
+  {
+    icon: "HandCoins",
+    title: "Inadimplência",
+    text: "Valores a receber que ninguém está cobrando.",
+  },
+] as const;
 
 export const sectors = [
   { name: "Saúde", icon: "Stethoscope" },
@@ -49,27 +83,27 @@ export const sectors = [
 ] as const;
 
 export const highlights = [
-  "Você fala direto com quem desenvolve, do primeiro contato à entrega",
+  "Você fala direto com quem analisa e desenvolve, do primeiro contato à entrega",
+  "Falhas apresentadas com números, não com achismo",
   "Escopo, prazo e valor combinados antes de começar",
-  "Tecnologia moderna: rápida, segura e fácil de manter",
-  "Suporte depois da entrega, para o projeto continuar rodando",
+  "Seus dados tratados com sigilo e de acordo com a LGPD",
 ];
 
 export const steps = [
   {
     title: "Conversa",
-    text: "Você me conta a ideia e o problema. Eu entendo o seu negócio antes de falar de tecnologia.",
+    text: "Você me conta como o negócio funciona e onde estão os dados: planilhas, sistema, extratos.",
   },
   {
-    title: "Proposta",
-    text: "Você recebe o escopo, o prazo e o valor por escrito. Sem letras miúdas.",
+    title: "Diagnóstico",
+    text: "Analiso os números e te entrego as falhas que estão custando dinheiro, em ordem de impacto.",
   },
   {
-    title: "Desenvolvimento",
-    text: "Entregas parciais para você acompanhar a evolução e opinar em cada etapa.",
+    title: "Ferramenta",
+    text: "Construo o dashboard ou a ferramenta para corrigir as falhas e acompanhar cada uma.",
   },
   {
-    title: "Entrega e suporte",
-    text: "Projeto no ar, funcionando, e eu por perto para ajustes e próximos passos.",
+    title: "Resultado",
+    text: "Acompanhamos juntos os números para ver o faturamento reagir.",
   },
 ];
